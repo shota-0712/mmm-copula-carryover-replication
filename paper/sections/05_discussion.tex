@@ -1,0 +1,25 @@
+\section{Discussion}\label{sec:05_discussion}
+
+Under the assumed Gaussian dynamic confounding process, carryover changes the validity conditions of the static copula control function.
+Without carryover, the contemporaneous term is consistent however persistent demand is; with carryover and non-negative persistence, it is consistent only at $\rho = \phi$, with bias of the sign of $\kappa_c\{\mathcal{W}(\rho) - \mathcal{W}(\phi)\}$, and, for geometric carryover, the innovation term moves the condition to $\rho = 0$ (to every $\rho$ when $\alpha = \phi = 0$).
+For the Bayesian MMM at 129 weeks, \EtwoOverall{} (Table~\ref{tab:e2}).
+The point estimates of the bias of the contemporaneous term increased with $\rho$, but they were positive at $\rho = 0.6 < \phi$, where over-correction was predicted, and far from zero at $\rho = \phi$, whereas all three predictions for the innovation term held.
+For the production estimator, the propositions' predictions of sign and zero thus did not hold at the values examined; this does not refute the population result, which assumes least squares, a known carryover rate, and no local level.
+
+\paragraph{Implications for practice}
+Choosing a correction term implicitly chooses an assumption about the persistence of unobserved demand.
+We therefore suggest reporting the range of mROAS over terms between the contemporaneous and innovation terms.
+The persistence at which each term is consistent is exact only in the idealized model; for the production estimator, our simulation did not reproduce the predicted zero at $\rho = \phi$, and for the first stage of Section~\ref{sec:04_empirical}, $\hat b$ differs from $\phi$, so the range is a heuristic sensitivity that attaches no proven $\rho$ to each specification.
+When the range contains the break-even return, the sign of the estimated incremental profit of a 1\% increase in a channel's spend within the observed period, at an assumed margin and with the correction terms of all channels changed together, depends on the term; the pair is then a candidate for an experiment such as a geographic lift test, which we have not shown to be worth its cost.
+In our data this was the case for \EoneNcross{} of \EoneEvalAllGfour{} evaluable pairs at a 40\% margin.
+The range is not a confidence interval or an identified set and has no coverage guarantee: in the idealized model no term removes the asymptotic bias of $\beta$ when $\rho > \phi$, and in our simulation both endpoint terms had positive mean errors in $\beta$ at $\rho = 0.6 < \phi$, although we did not evaluate the coverage of the mROAS range.
+Pairs whose range excludes the break-even return are not thereby robust: adding the uncorrected model and the term from carried-over spend raises the count at $g = 0.4$ to \EonePHCrossAny{} (\OAsecSim).
+
+\paragraph{Limitations}
+Beyond the scope stated in Section~\ref{sec:02_scope}, we examine the production model only by simulation at one design.
+Spend is zero in some weeks for 32 of 112 pairs, outside the continuity assumption; \citet{zhang2026reexamining} show that such a mass point makes the two-step correction inconsistent in static settings, and our comparison with the 80 pairs without zeros is descriptive.
+Finally, spend that responds to the level of past demand violates Assumption~\ref{ass:D}; the normal score need not remain AR(1), the assumed cross-covariances need not hold, and our expressions are at most approximations.
+
+\paragraph{Future research}
+Extending the results to spend that responds to past sales is the most direct next step.
+Others are a theory for terms built from carried-over spend, several channels, and spend with zero weeks.

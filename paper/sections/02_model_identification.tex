@@ -1,0 +1,154 @@
+\section{Model and Results}\label{sec:02_model_identification}
+\makeatletter
+\@ifclassloaded{elsarticle}{%
+  \def\@opargbegintheorem#1#2#3{\trivlist
+    \let\baselinestretch\@blstr
+    \item[\hskip\labelsep{\bfseries #1\ #2}]\hskip-\labelsep{\bfseries\ (#3).}\hskip\labelsep\itshape}%
+}{}
+\makeatother
+\ifdefined\assumption\else\newtheorem{assumption}{Assumption}\fi
+\ifdefined\proposition\else\newtheorem{proposition}{Proposition}\fi
+\ifdefined\corollary\else\newtheorem{corollary}{Corollary}\fi
+\ifdefined\lemma\else\newtheorem{lemma}{Lemma}\fi
+\ifdefined\remark\else\newtheorem{remark}{Remark}\fi
+
+\subsection{A dynamic marketing mix model}\label{sec:02_mmm}
+
+For one brand with media channels $m = 1, \dots, M$ observed in weeks $t = 1, \dots, T$, the outcome is
+\begin{align}
+y_t &= \mu_t + \sum_{m=1}^{M} \beta_m f\bigl(A_{mt}(\alpha_m); \lambda_m\bigr) + s_t^{\top}\eta + \sum_{m=1}^{M} \gamma_m C_{mt} + e_t, \qquad e_t \sim N(0, \sigma^2), \label{eq:mmm}\\
+\mu_t &= \mu_{t-1} + q\, z_t, \qquad z_t \sim N(0, 1), \label{eq:locallevel}\\
+A_{mt}(\alpha) &= (1 - \alpha) \sum_{k \ge 0} \alpha^k x_{m,t-k}, \qquad 0 \le \alpha < 1, \label{eq:carryover}
+\end{align}
+where $x_{mt}$ is spend, $A_{mt}$ is carried-over spend, $f(A; \lambda) = \tanh(\lambda A/2)$ is a saturating response, $\mu_t$ is a local level, $s_t$ collects seasonal and holiday regressors, and $C_{mt}$ is a copula correction term (absent in the uncorrected model).
+In the empirical model, $y_t$ is log sales, carryover is truncated at eight weeks and renormalized, and estimation is by Markov chain Monte Carlo.
+The quantity of interest is the marginal return on advertising spend (mROAS): the incremental expected sales over the observation period, in original units, from raising a channel's spend by 1\% in every week, divided by the incremental spend, with all other terms held at their fitted values and no carryover beyond the last observed week.
+With a log response, expected sales are recovered from the filtered level including its variance; mROAS is thus a marginal change within the observed period, not a permanent change in budget.
+
+\subsection{Copula correction terms}\label{sec:02_terms}
+
+Let $P^*_t = \Phi^{-1}(\hat F_T(x_t))$ be the normal score of spend, with $\hat F_T$ the rescaled empirical distribution function.
+We study
+\begin{equation}
+C_t(b) = P^*_t - b\, P^*_{t-1}, \qquad b \in \mathbb{R}. \label{eq:Cb}
+\end{equation}
+The choice $b = 0$ is the contemporaneous term of \citet{park2012handling}; $b = \phi$, the first-order autocorrelation of the normal score, gives the innovation term.
+The innovation term is the theoretical counterpart of the term in our empirical model, the residual of a least-squares regression of $P^*_t$ on an intercept, normal scores of seasonal, trend, and holiday regressors, and $P^*_{t-1}$, which does not use sales.
+Its coefficient $\hat b$ on $P^*_{t-1}$ is a partial coefficient and differs in general from $\phi$.
+
+The terms are built from weekly spend $x_t$, not from carried-over spend $A_t$, and our propositions apply only to this construction.
+Applications state opposing rationales for this choice (\citealt[footnote~16]{guitart2018advertising}; \citealt[Section~4.1.1]{vanewijk2021online}).
+We use spend because $A_t$ depends on the estimated $\alpha$, so its normal score changes with $\alpha$; this is a design choice, not a result.
+The consistency results for the spend-based term do not extend automatically to that term, because $E[U_t \mid A_t]$ is not linear in the normal score of $A_t$.
+
+\subsection{Assumptions}\label{sec:02_assumptions}
+
+The theory uses one channel and a linear response, $f(A) = A$, so $\beta$ is the coefficient on $A_t$.
+
+\begin{assumption}[G: spend and its normal score]\label{ass:G}
+The population normal score is a stationary Gaussian AR(1), $Z_t = \phi Z_{t-1} + \varepsilon_t$ with $|\phi| < 1$, $\mathrm{Var}(Z_t) = 1$, and $\varepsilon_t$ i.i.d.\ $N(0, 1 - \phi^2)$.
+Standardized spend (mean zero, unit variance) is $x_t = g(Z_t)$ with $g$ strictly increasing and $E[g(Z_t)^2] < \infty$.
+Write $x_t = \sum_{k \ge 1} c_k \mathrm{He}_k(Z_t)$ (Hermite expansion), $v_k = k!\, c_k^2$, and $\tau = c_1 = \mathrm{corr}(x_t, Z_t) > 0$.
+Correction terms are built from $Z_t$, the population counterpart of $P^*_t$.
+\end{assumption}
+
+\begin{assumption}[D: persistent demand confounder]\label{ass:D}
+The outcome is $y_t = \beta A_t + U_t + e_t$, with $U_t = \rho U_{t-1} + \kappa_c \varepsilon_t + \zeta_t$, $|\rho| < 1$, $\kappa_c \neq 0$, and $U_t$ the stationary solution; $\{(\zeta_t, e_t)\}$ is i.i.d.\ with mean zero and finite variance and independent of $\{Z_s\}$.
+Spend does not anticipate future demand shocks and does not respond to the level $U_{t-1}$.
+\end{assumption}
+
+The parameter $\kappa_c$ is the strength of confounding and $\rho$ its persistence.
+
+\begin{lemma}\label{lem:condmean}
+Under Assumptions~\ref{ass:G} and~\ref{ass:D}, $E[U_t \mid Z_s, s \le t] = \kappa_c D_t(\rho)$, where $D_t(\rho) = \sum_{k \ge 0} \rho^k \varepsilon_{t-k}$.
+\end{lemma}
+
+\noindent The lemma follows because the history of $Z$ carries the same information as that of $\varepsilon$, and $\zeta$ is independent of both.
+Since $D_t(\phi) = Z_t = C_t(0)$ and $D_t(0) = \varepsilon_t = C_t(\phi)$, each term reproduces the conditional mean of the confounder for exactly one value of $\rho$.
+
+\subsection{Carryover and the validity of the correction}\label{sec:02_bias}
+
+\begin{lemma}[No carryover]\label{lem:static}
+Let Assumptions~\ref{ass:G} and~\ref{ass:D} hold with $\alpha = 0$, so that $A_t = x_t$, and let $\tau < 1$.
+Then the least-squares coefficient on $x_t$ in a regression of $y_t$ on an intercept, $x_t$, and $C_t(0) = Z_t$ converges in probability to $\beta$ as $T \to \infty$, for every $\rho \in (-1, 1)$.
+\end{lemma}
+
+The reason is that the part of $x_t$ not explained by $Z_t$ is a nonlinear function of $Z_t$ alone, whereas $E[U_t \mid Z_t]$ is linear in $Z_t$ because $(Z_t, D_t(\rho))$ is jointly Gaussian (proof in \OAsecStatic{} of the \OAname).
+Carryover breaks this.
+Let $A^w_t = \sum_{k \ge 0} w_k x_{t-k}$ with $w_k \ge 0$ and $\sum_k w_k = 1$, and let $\mathcal{W}(z) = \sum_{k \ge 0} w_k z^k$; geometric carryover \eqref{eq:carryover} has $\mathcal{W}(z) = (1 - \alpha)/(1 - \alpha z)$.
+
+\begin{proposition}[Carryover and the contemporaneous term]\label{prop:main}
+Let Assumptions~\ref{ass:G} and~\ref{ass:D} hold with $A_t$ replaced by $A^w_t$, known weights, and no local level.
+Let $\tilde A_t = A^w_t - \tau\mathcal{W}(\phi)Z_t$ with $\mathrm{Var}(\tilde A_t) > 0$.
+The least-squares coefficient on $A^w_t$ in a regression of $y_t$ on an intercept, $A^w_t$, and $Z_t$ satisfies, as $T \to \infty$,
+\begin{equation}
+\hat\beta^w(0) - \beta \;\to_p\; \frac{\kappa_c\,\tau(1 - \phi^2)\,\{\mathcal{W}(\rho) - \mathcal{W}(\phi)\}}{(1 - \phi\rho)\,\mathrm{Var}(\tilde A_t)}. \label{eq:Bgen}
+\end{equation}
+If $w_0 = 1$ (no carryover), the limit is zero for every $\rho$.
+If $w_k > 0$ for some $k \ge 1$ and $\phi, \rho \in [0, 1)$, it is zero if and only if $\rho = \phi$, and it has the sign of $\kappa_c(\rho - \phi)$.
+\end{proposition}
+
+\noindent Proof: \OAsecGeneral{} of the \OAname.
+
+\paragraph{Intuition: one week of carryover}
+Take $A_t = (1 - \alpha)x_t + \alpha x_{t-1}$ with $\alpha > 0$, and write $x_s = \tau Z_s + r_s$, where $r_s$ is orthogonal to every $Z_u$ and $D_u(\rho)$ (\OAhermite).
+Removing the projection on $Z_t$ leaves $\alpha\tau(Z_{t-1} - \phi Z_t) + (1 - \alpha)r_t + \alpha r_{t-1}$.
+The nonlinear parts are orthogonal to the confounder, but the lagged linear part is not:
+\[
+\mathrm{Cov}\bigl(Z_{t-1} - \phi Z_t,\, D_t(\rho)\bigr) = \frac{1 - \phi^2}{1 - \phi\rho}\,(\rho - \phi).
+\]
+This covariance vanishes only at $\rho = \phi$, where the current normal score summarizes the confounder exactly; it is negative (over-correction for $\kappa_c > 0$) when the confounder is less persistent than spend and positive when it is more persistent.
+Without carryover the lagged part is absent, so persistence never enters.
+
+For geometric carryover, the closed form covers both terms.
+Define $V_A = \frac{1 - \alpha}{1 + \alpha} \sum_{k \ge 1} v_k \frac{1 + \alpha \phi^k}{1 - \alpha \phi^k}$ and
+\begin{align*}
+\langle a, k_\rho \rangle &= \frac{\tau (1 - \alpha)(1 - \phi^2)}{(1 - \alpha\rho)(1 - \phi\rho)}, &
+\langle a, c_b \rangle &= \frac{\tau (1 - \alpha)\{1 - b(\alpha + \phi - \alpha\phi^2)\}}{1 - \alpha\phi}, \\
+\| c_b \|^2 &= 1 + b^2 - 2b\phi, &
+\langle c_b, k_\rho \rangle &= \frac{(1 - \phi^2)(1 - b\rho)}{1 - \phi\rho},
+\end{align*}
+which are $\mathrm{Var}(A_t)$, $\mathrm{Cov}(A_t, D_t(\rho))$, $\mathrm{Cov}(A_t, C_t(b))$, $\mathrm{Var}(C_t(b))$, and $\mathrm{Cov}(C_t(b), D_t(\rho))$ (\OAcov).
+
+\begin{proposition}[Geometric carryover]\label{prop:bias}
+Let Assumptions~\ref{ass:G} and~\ref{ass:D} hold with $\alpha \in [0, 1)$ known and no local level ($q = 0$).
+Let $\hat\beta(b)$ be the least-squares coefficient on $A_t$ in a regression of $y_t$ on an intercept, $A_t$, and $C_t(b)$.
+If $V_A \|c_b\|^2 - \langle a, c_b \rangle^2 \neq 0$, then as $T \to \infty$,
+\begin{equation}
+\hat\beta(b) - \beta \;\to_p\; B(b) = \kappa_c \, \frac{\langle a, k_\rho \rangle \|c_b\|^2 - \langle a, c_b \rangle \langle c_b, k_\rho \rangle}{V_A \|c_b\|^2 - \langle a, c_b \rangle^2}, \label{eq:Bb}
+\end{equation}
+and without correction the limit is $B_{\mathrm{none}} = \kappa_c \langle a, k_\rho \rangle / V_A$.
+\begin{enumerate}
+\item[(a)] With $Q_0 = V_A - \tau^2(1 - \alpha)^2/(1 - \alpha\phi)^2 \neq 0$,
+\begin{equation}
+B(0) = \frac{\kappa_c \tau (1 - \alpha)(1 - \phi^2)\, \alpha (\rho - \phi)}{(1 - \phi\rho)(1 - \alpha\rho)(1 - \alpha\phi)\, Q_0}, \label{eq:B0}
+\end{equation}
+so $B(0) = 0$ if and only if $\alpha = 0$ or $\rho = \phi$.
+If $\alpha > 0$, $\kappa_c > 0$, and $\phi, \rho \in [0, 1)$, then $B_{\mathrm{none}} > 0$, $B(0) < 0$ (over-correction) when $\rho < \phi$, and $B(0) > 0$ when $\rho > \phi$.
+\item[(b)] With $S_2 = 1 - \mathrm{corr}^2(A_t, C_t(\phi)) > 0$,
+\begin{equation}
+\frac{B(\phi)}{B_{\mathrm{none}}} = \frac{\rho\,(\alpha + \phi - \alpha\phi\rho)}{S_2}. \label{eq:Bphi}
+\end{equation}
+For $\alpha, \phi, \rho \in [0, 1)$, this ratio is non-negative and zero if and only if $\rho = 0$ or $\alpha = \phi = 0$; the innovation term is biased even without carryover whenever $\rho > 0$ and $\phi > 0$.
+\end{enumerate}
+\end{proposition}
+
+\noindent Proof: \OAsecGeom{} of the \OAname. The zeros are points of consistency, not of perfect collinearity, which arises only when $\alpha = 0$ and spend is normal (\OAnondeg).
+
+Figure~\ref{fig:bias_curve} shows the two terms at values calibrated to our data.
+For $\alpha > 0$, the sign of $\kappa_c(\rho - \phi)$ gives the direction of $B(0)$, not which term has the smaller bias.
+For the terms between the two, $b \in [0, \phi]$, \OAlags{} in the \OAname{} shows, for $\alpha, \phi \in (0, 1)$ with $\alpha(1 + \phi) < 1$, that each $\rho \in [0, \phi]$ has exactly one bias-removing $b$, decreasing from $\phi$ at $\rho = 0$ to $0$ at $\rho = \phi$, and that no $b \in [0, \phi]$ removes the bias when $\rho > \phi$.
+The zeros depend only on $(b, \rho, \phi, \alpha)$, not on the distribution of spend.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/fig1_bias_curve}
+\caption{Relative asymptotic bias $B(b)/B_{\mathrm{none}}$ of the advertising-effect coefficient as a function of confounder persistence $\rho$ (Proposition~\ref{prop:bias}, Eqs.~\eqref{eq:Bb}--\eqref{eq:Bphi}) at $\phi = 0.83$, $\alpha = 0.18$, and $\tau^2 = 0.87$ (log-normal standardized spend under Assumption~\ref{ass:G}, linear response, known $\alpha$, no local level, OLS, $T \to \infty$). The contemporaneous term ($b = 0$, solid) has zero asymptotic bias at $\rho = \phi$, the innovation term ($b = \phi$, dashed) at $\rho = 0$. In the shaded region $\rho > \phi$, no correction term $C_t(b)$ with $b \in [0, \phi]$ eliminates the asymptotic bias (\OAlags{} in the \OAname, which assumes $\alpha(1 + \phi) < 1$; here $\alpha(1 + \phi) = 0.33$).}
+\label{fig:bias_curve}
+\end{figure}
+
+\subsection{Scope}\label{sec:02_scope}
+
+The propositions are statements about probability limits under Assumptions~\ref{ass:G} and~\ref{ass:D}, a linear response, one channel, known carryover, no local level, and least squares.
+\OAgls{} extends Lemma~\ref{lem:static} to generalized least squares with a known local-level weight, and at one parameter point with the local level removed and $\alpha$ estimated, the signs in Proposition~\ref{prop:bias} were preserved numerically (\OAsecScope).
+The propositions do not cover finite samples, rank-based scores, the difference between $\hat b$ and $\phi$, saturation, priors, seasonality, several channels, spend with a mass at zero, or spend that responds to the level of demand.

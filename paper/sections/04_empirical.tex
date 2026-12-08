@@ -1,0 +1,59 @@
+\section{Empirical Application}\label{sec:04_empirical}
+
+\paragraph{Data}
+We use a public data set of daily marketing and sales data for e-commerce brands \citep{anderson2024multi}, released under the CC BY 4.0 license.
+We keep the rows aggregated over all territories, define sales as the original price of all purchases minus gross discounts, sum days into Monday-to-Sunday weeks from February 2020 onward, and exclude one brand with an anomalous purchase series; these steps are our modifications of the data set.
+Spend comes from five channels (paid search, shopping, and Performance Max on Google; Facebook and Instagram on Meta); a channel enters a brand's model if the brand has at least 80 weeks and the channel's spend is positive in at least 90\% of them, both counted before the nine initialization weeks below are removed, and other channels are omitted.
+The first nine weeks initialize carryover and are not used for estimation; sales and spend stay in each brand's currency, so mROAS is unit-free.
+The sample has 65 brands and 112 brand--channel pairs, observed between April 2020 and May 2024 for a median of 129 weeks (range 72--216).
+In 32 pairs, spend is zero in some estimation weeks (at most 10.4\%), outside the continuity in Assumption~\ref{ass:G}.
+The first-stage coefficient $\hat b$ (Section~\ref{sec:02_terms}) has median 0.702 (interquartile range 0.581--0.781), whereas the raw lag-1 autocorrelation of $P^*_t$ has median 0.827.
+
+\paragraph{Specification sensitivity}
+Because $\rho$ is not observed, we estimate the production model of Section~\ref{sec:02_mmm} with five correction terms per pair, $b = q\hat b$ with $q \in \{0, 1/4, 1/2, 3/4, 1\}$, where $q = 1$ is our production term and the first stage does not use sales.
+All channels of a brand move to the same $q$, and the term is entered for all 112 pairs rather than for the 23 pairs that the selection step of \citet{qian2026practical} retains in our production procedure, because reselecting terms for each $b$ would confound the selection with $b$.
+For pair $i$, let $L_i$ and $H_i$ be the smallest and largest of the five posterior medians of mROAS and $W_i = H_i - L_i$.
+$W_i$ is a sensitivity across specifications, not a confidence interval or an identified set.
+
+The sign of the estimated incremental profit of the 1\% increase depends on the specification when the interval $(L_i, H_i)$ contains the break-even mROAS $h = 1/g$, where $g$ is the margin on incremental sales.
+Margins are not observed, so we report counts for $g \in \{0.2, 0.4, 0.6, 0.8, 1\}$; $g = 0.4$ is listed first but is not an estimate of any brand's margin.
+A specification counts only if it meets the convergence rule of Section~\ref{sec:03_simulation}; pairs with a failed specification are undecidable, and we report bounds that count them as not crossing and as crossing.
+We flag pairs whose $W_i$ is less than twice the largest Monte Carlo standard error of the five posterior medians.
+Secondary analyses add the uncorrected model as a sixth specification, restrict the sample to the 80 pairs without zero weeks, and add the term built from the normal score of carried-over spend at the production estimate of $\alpha$.
+All counts are reported and none is selected; they are descriptive.
+
+\paragraph{Results}
+Of the 112 pairs, \EoneNeval{} were evaluable; all \EoneNfits{} fits of the five terms and the uncorrected model and all 65 fits with the term from carried-over spend converged.
+The width $W_i$ had median \EoneWmed{} (interquartile range \EoneWqlo--\EoneWqhi, range \EoneWmin--\EoneWmax), and \EoneNWsmall{} pairs had widths below twice the Monte Carlo standard error (Figure~\ref{fig:e1}).
+At $g = 0.4$, the range contained the break-even return for \EoneNcross{} of \EoneEvalAllGfour{} evaluable pairs (bounds over all 112 pairs \EoneBoundsAllGfour) and for \EoneNcrossZF{} of \EoneEvalZFGfour{} evaluable pairs without zero weeks (Table~\ref{tab:e1}).
+With the uncorrected model as a sixth specification, the range contained the break-even return at $g = 0.4$ for \EoneCrossSixGfour{} pairs.
+The term built from carried-over spend gave an mROAS below the five-term range for \EoneCABelow{} pairs, inside it for \EoneCAInside{}, and above it for \EoneCAAbove{} (\EoneCAUneval{} not evaluable).
+A post hoc tabulation adding both of these to the five terms is in \OAsecSim{} of the \OAname.
+For \EonePHNear{} of the \EoneNcross{} crossing pairs, the nearer end of the range lay closer to the break-even return than the largest Monte Carlo standard error among the five specifications (minimum distance \EonePHNearMin).
+
+\begin{figure}[t]
+\centering
+\IfFileExists{figures/fig2_e1_ranges.pdf}{%
+\includegraphics[width=0.88\linewidth]{figures/fig2_e1_ranges}}{%
+\fbox{\parbox{0.8\linewidth}{\centering\notcomputed{Figure 2 is drawn by src/make\_numbers\_tex.py --fig2 after E1}}}}
+\caption{Specification sensitivity of mROAS for the evaluable brand--channel pairs. Each horizontal segment is the range $[L_i, H_i]$ of posterior median mROAS over the correction terms $C_t(q\hat b)$, $q \in \{0, 1/4, 1/2, 3/4, 1\}$, with pairs sorted by width $W_i$; on the logarithmic axis, segment length reflects $H_i/L_i$; vertical lines mark break-even returns $h = 1/g$. Ranges are sensitivities across specifications, not confidence intervals or identified sets.}
+\label{fig:e1}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Pairs whose specification range contains the break-even mROAS $h = 1/g$. Entries are crossing pairs over evaluable pairs; all pairs were evaluable, so the bounds over all pairs (undecidable pairs counted as not crossing and as crossing) equal these counts.}
+\label{tab:e1}
+\small
+\begin{tabular}{lll}
+\toprule
+Margin $g$ (break-even $h$) & All 112 pairs & 80 pairs without zero weeks \\
+\midrule
+0.4 (2.5) & \EoneCellAllGfour & \EoneCellZFGfour \\
+0.2 (5) & \EoneCellAllGtwo & \EoneCellZFGtwo \\
+0.6 (1.67) & \EoneCellAllGsix & \EoneCellZFGsix \\
+0.8 (1.25) & \EoneCellAllGeight & \EoneCellZFGeight \\
+1.0 (1) & \EoneCellAllGten & \EoneCellZFGten \\
+\bottomrule
+\end{tabular}
+\end{table}

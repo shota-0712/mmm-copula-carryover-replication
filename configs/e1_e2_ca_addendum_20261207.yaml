@@ -1,0 +1,32 @@
+version: 1
+registered: '2026-12-07'
+status: preregistration_addendum_before_results
+note: configs/e1_e2_prereg_20261207.yaml は走っている E1 の再開の鍵に入っているので変えず、追加の腕・仕様はこのファイルに置く
+C_A:
+  definition: C_A,t = Φ^{-1}(F̂(A_t − mean(A)))、A_t は本番と同じ最大8週の正規化した持ち越し（広告費を最大値で割った X に α の重み）。第1段の W への回帰・ラグは入れない
+  ecdf: semisynth_compare.tr_norm（全週、side=right、上端 n/(n+1)、下端 1/(n+1)）
+  reason: 売上の式に入るのは持ち越し後の A_t なので、A_t そのものの正規スコアを補正項にする仕様と比べる（外部の査読者役の指摘）
+  alternative: A_t の正規スコアを W・ラグに回帰した残差にする案は、指摘の定義から離れるので採らない
+E2:
+  method: C_A
+  alpha_for_A: known_dgp_alpha
+  rho_grid: [0, 0.3, 0.6, 0.8, 0.95]
+  fits_added: 1000
+  fits_total: 4400
+  role: secondary
+  stop_rule_cells: registered_17_only
+  secondary_interval: pointwise_95
+  bootstrap_seed: 20261229
+  reason: 主の6行の規則・共通反復・Bonferroni の族は変えない。C_A は同じ r の U0・NONE と対にした副の比較だけ
+  alternative: C_A を主の判定に入れる案は、結果の前でも主の族を変えるので採らない
+E1:
+  method: C_A
+  alpha_for_A: production_kflogcg_posterior_median
+  alpha_source: results/book_mmm_kf_kflogcg/<sid>.npz の alpha（媒体ごとの事後の中央値）
+  controls: all_available_media
+  fits: 65
+  seed: 1
+  retry_seed: 2
+  role: secondary_after_E1_main
+  reason: E1 の主の格子と同じく全媒体に入れ、主の格子の幅 [L, H] に対する C_A の mROAS の位置と、6仕様（5格子＋C_A）の境界越えを副として示す
+  alternative: 媒体ごとの α を E1 の各仕様の推定から取る案は、仕様ごとに A が変わり比較が循環するので採らない

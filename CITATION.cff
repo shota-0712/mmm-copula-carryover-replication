@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article and the data source."
+title: "Replication package for: Validity Conditions for Gaussian Copula Endogeneity Correction in Marketing Mix Models: Adstock-Induced Bias"
+type: software
+authors:
+  - family-names: Horie
+    given-names: Shota
+    affiliation: "Graduate School of Management, Tokyo University of Science"
+license: MIT
+date-released: "2026-12-08"
+keywords:
+  - marketing mix models
+  - endogeneity
+  - Gaussian copula
+  - carryover
+  - advertising effectiveness
+references:
+  - type: dataset
+    title: "Multi-Region Marketing Mix Modelling (MMM) Dataset for Several eCommerce Brands"
+    authors:
+      - family-names: Anderson
+        given-names: Anthony
+    year: 2024
+    publisher:
+      name: figshare
+    doi: 10.6084/m9.figshare.25314841.v3
+    license: CC-BY-4.0

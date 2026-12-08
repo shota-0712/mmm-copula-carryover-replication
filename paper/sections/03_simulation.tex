@@ -1,0 +1,65 @@
+\section{Simulation with a Bayesian MMM}\label{sec:03_simulation}
+
+The propositions assume least squares, a linear response, a known carryover rate, and no local level.
+We test whether their predictions hold for a Bayesian MMM of the kind used in practice at 129 weeks.
+The design, the six predictions, and their decision rules were preregistered (2026-12-07) before any result was computed; the registration does not record that $\phi = 0.8$, the grid of $\rho$, and the confounding scale were chosen independently of an earlier exploratory run with a simpler estimator.
+
+\paragraph{Design}
+Each replication generates one channel over $T = 129$ weeks.
+The normal score of spend is a Gaussian AR(1) with $\phi = 0.8$, spend is $100\exp(0.6 Z_t)$ (positive, non-normal, and without zeros), and the confounder is $U_t = 0.15\, D_t(\rho)$ with $\rho \in \{0, 0.3, 0.6, 0.8, 0.95\}$.
+Log sales contain a random-walk local level, Fourier seasonality, two holidays, eight-week normalized carryover with $\alpha = 0.3$, logistic saturation, an advertising effect $\beta = 0.5$, and Gaussian noise.
+Within a replication, spend, level, and noise are shared across values of $\rho$ and across methods.
+Because $\mathrm{Var}(D_t(\rho))$ grows with $\rho$, confounding strength rises with persistence; the main quantity below is a ratio to the uncorrected bias for this reason, but the ratio does not separate the two.
+Spend has no seasonal, trend, or holiday component, so the population first-stage coefficient is $\phi$; we fix $b$ at the known $\phi$ instead of estimating it.
+
+\paragraph{Methods}
+Each data set is fitted without correction (NONE), with the contemporaneous term $b = 0$ (C0), and with the innovation term at the known $b = \phi$ (C$\phi$).
+Each term is $C_t(b) = P^*_t - bP^*_{t-1} - W_t^{\top}\hat a(b)$, where $P^*_t$ is the empirical normal score of spend and $\hat a(b)$ is the least-squares coefficient on $W_t$ (an intercept and normal scores of two Fourier pairs, a linear trend, and two holidays); this is the first stage of Section~\ref{sec:04_empirical} with the lag coefficient fixed, it does not use sales, and no selection step is applied.
+The estimator is our production model: a Kalman-filtered local level, log sales, joint estimation of $\alpha$, the saturation parameter, and $\beta$ with the production priors ($\beta \ge 0$; all priors and generating constants are in the replication materials), and a $N(0, 0.5^2)$ prior on the correction coefficient, sampled by the No-U-Turn sampler with four chains of 1,000 draws after 1,000 tuning steps.
+Two diagnostic fits are added: NONE on the same data without confounding ($U = 0$), which serves as the reference for each replication, and, at $\rho = 0.8$, C0 built from the true $Z_t$ instead of the empirical normal score.
+A secondary arm (C$_A$) builds the term from the normal score of carried-over spend at the true $\alpha$; it is outside the propositions and enters no preregistered test.
+There are 200 replications and 4,400 fits.
+
+\paragraph{Preregistered tests}
+Let $d_{b,r}(\rho)$ be the posterior median of $\beta$ under method $b$ in replication $r$ minus that of the confounding-free fit in the same replication, and $R_b(\rho) = \overline{d_b(\rho)}/\overline{d_{\mathrm{NONE}}(\rho)}$, the bias relative to the uncorrected bias.
+We measure $\beta$ because the propositions concern the coefficient on $A_t$; the difference from the confounding-free fit removes the shift in $\beta$ that its trade-off with the saturation parameter produces even without confounding. A result on $\beta$ does not by itself imply one on mROAS, the quantity on which budget decisions depend.
+Table~\ref{tab:e2} lists the six predictions of Propositions~\ref{prop:main} and~\ref{prop:bias} and their decision rules; ``near zero'' means $|R| \le 0.2$, a removal of at least 80\% of the uncorrected bias.
+Each ratio has a paired bootstrap percentile interval (20,000 resamples of replications).
+Each row also requires a positive control: a $t$ interval showing that $\overline{d_{\mathrm{NONE}}}$ is positive at each $\rho$ the row uses.
+All 13 intervals (six ratios and seven positive controls) have level $1 - 0.05/13$ (Bonferroni).
+A row is undecidable if fewer than 160 replications converge for all arms it uses.
+Convergence requires $\hat R \le 1.01$ for all parameters, a bulk effective sample size of at least 400, and divergences in at most 1\% of draws, with one rerun allowed.
+A prediction is supported if its row meets the rule in Table~\ref{tab:e2}, not supported if the interval lies entirely on the opposite side, and undecided otherwise.
+
+\begin{table}[t]
+\centering
+\caption{Preregistered predictions for the Bayesian MMM at $T = 129$ and their results. $R_b(\rho)$ is the bias of the posterior median of $\beta$ relative to the uncorrected bias, both measured as differences from the confounding-free fit of the same replication, not as errors relative to the generating value $\beta = 0.5$ (those are in \OAsecSim{} of the \OAname). Results give the judgement, the point estimate, and the Bonferroni-adjusted bootstrap interval.}
+\label{tab:e2}
+\small
+\begin{tabular}{llll}
+\toprule
+Prediction & Quantity & Supported if & Result \\
+\midrule
+Over-correction below $\phi$ & $R_0(0.6)$ & upper limit $< 0$ & \EtwoCellA \\
+Under-correction above $\phi$ & $R_0(0.95)$ & lower limit $> 0$ & \EtwoCellB \\
+Contemporaneous zero at $\phi$ & $R_0(0.8)$ & interval in $[-0.2, 0.2]$ & \EtwoCellC \\
+Innovation zero at $\rho = 0$ & $R_\phi(0)$ & interval in $[-0.2, 0.2]$ & \EtwoCellD \\
+Innovation bias at high $\rho$ & $R_\phi(0.95)$ & lower limit $> 0$ & \EtwoCellE \\
+Innovation bias increases & $R_\phi(0.95) - R_\phi(0.3)$ & lower limit $> 0$ & \EtwoCellF \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results}
+All \EtwoNfits{} fits met the convergence rule, so every row used all \EtwoNA{} replications, and all seven positive-control lower limits were positive (minimum \EtwoPosLoD).
+Under the preregistered rule, \EtwoOverall.
+The sign reversal of the contemporaneous term around $\rho = \phi$, which requires both of the first two rows, was \EtwoSignReversal.
+Descriptively, the point estimate of $R_0(\rho)$ rose with $\rho$ over the five values examined (\EtwoRptCzeroZero, \EtwoRptCzeroThree, \EtwoRptCzeroSix, \EtwoRptCzeroEight, \EtwoRptCzeroNineFive{} at $\rho = 0, 0.3, 0.6, 0.8, 0.95$), as Proposition~\ref{prop:main} predicts, but it changed sign between $\rho = 0$ and $0.3$ rather than near $\rho = \phi = 0.8$; we report no intervals at $\rho = 0$ and $0.3$, which were not preregistered rows.
+The ratio for the innovation term rose from \EtwoRptCphiZero{} to \EtwoRptCphiNineFive.
+With the true normal score in place of the empirical one at $\rho = 0.8$, residualized on the same first-stage regressors, the ratio for C0 was \EtwoTrueZR{} rather than \EtwoEstC, so the estimated score accounts for little of the shift.
+The confounder is then exactly $0.15$ times the true score, but residualizing it on the first-stage regressors does not guarantee a correctly specified outcome model, so this check does not distinguish misspecification from finite-sample effects such as prior regularization and trade-offs with the local level.
+In a post hoc check of the same fits (not preregistered), the median over replications of the posterior median of the correction coefficient was \EtwoPHgTrueZ{} (generating value 0.15), and that of the carryover rate was \EtwoPHaTrueZ, against \EtwoPHaRef{} without confounding (generating value 0.3); we have not determined how much of the remaining bias each accounts for.
+For the secondary term built from carried-over spend, $R_{C_A}(\rho)$ at $\rho = 0, 0.3, 0.6, 0.8, 0.95$ was \EtwoCARZero, \EtwoCARThree, \EtwoCARSix, \EtwoCAREight, and \EtwoCARNineFive{} (pointwise 95\% intervals, not adjusted for multiplicity).
+\OAsecSim{} of the \OAname{} gives the errors relative to the generating value $\beta = 0.5$ (a post hoc summary) and the results of two earlier preregistered semi-synthetic experiments with the same estimator.
+There, the contemporaneous term had the smallest mean error at every $\rho$, but its standard deviation across replications was 1.5 to 2.4 times that of the other methods, and its mean error was still \EtwoErrCzeroEight{} and \EtwoErrCzeroNineFive{} at $\rho = 0.8$ and $0.95$ (generating value 0.5), so no single term is safe.
+

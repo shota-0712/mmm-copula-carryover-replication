@@ -1,0 +1,98 @@
+version: 3
+registered: '2026-12-07'
+status: implementation_before_production
+base: configs/base_improve.yaml
+variant: kflogcg
+sampler:
+  draws: 1000
+  tune: 1000
+  chains: 4
+  cores: 1
+  target_accept: 0.95
+  reason: 本番の尤度・事前分布・MCMCを維持する
+  alternative: 短い鎖による主実験は採らない
+convergence:
+  rhat_max: 1.01
+  bulk_ess_min: 400
+  divergence_fraction_max: 0.01
+  retry: {draws: 2000, tune: 2000, target_accept: 0.99, max_times: 1}
+  stop_failure_fraction: 0.20
+  reason: 既存G6の基準と対応させ、失敗を除いて成功と呼ばない
+  alternative: mcmc_posctrlの緩いRhat 1.05を主基準にはしない
+resources:
+  jobs_max: 4
+  blas_threads: 1
+  e1_wall_hours_max: 12
+  e2_wall_hours_max: 48
+  timing_seconds: {one_media: 23.335155082982965, three_media: 34.26703250000719}
+  safety_factor: 1.5
+  reason: 手元の2回の人工データ実測と他作業の共存
+  alternative: Colabは人工E2の同条件計時後にのみ比較
+E1:
+  brands: 65
+  pairs: 112
+  zero_free_pairs: 80
+  q_grid: [0, 0.25, 0.5, 0.75, 1]
+  b: q_times_joint_ols_lag_coefficient
+  phi_clip: false
+  main_controls: all_available_media
+  secondary_controls: frozen_23_keep
+  max_fits: 715
+  gross_margin_grid: [0.2, 0.4, 0.6, 0.8, 1.0]
+  posterior_interval: 0.90
+  relative_width_denominator_floor: 0.1
+  seed: 1
+  retry_seed: 2
+  diagnostic_batch_brands: 5
+  rank_tolerance_multiplier: 1.0e-10
+  reason: bと選択の効果を分離し、全組の感度と既存選択を両方表示する
+  alternative: bごとの手順4再選択、phi切詰め、最良bの事後選択はしない
+E2:
+  T: 129
+  media: 1
+  repetitions: 200
+  phi: 0.8
+  alpha: 0.3
+  lam: 2.0
+  beta: 0.5
+  rho_grid: [0, 0.3, 0.6, 0.8, 0.95]
+  methods: [NONE, C0, Cphi]
+  b_phi: known_dgp_phi
+  burn: 1000
+  confounding_coefficient: 0.15
+  q: 0.015
+  sigma: 0.1
+  level0: -1.0
+  spend_scale: 100
+  spend_log_sd: 0.6
+  sales_scale: 1000
+  fourier_coefficients: [0.05, -0.03, 0.02, 0]
+  event_coefficients: [0.1, 0.1]
+  start_date: '2020-01-06'
+  seed_entropy: 20261217
+  sampler_seed_base: 10000
+  retry_seed_base: 20000
+  minimum_common_repetitions: 160
+  diagnostic_batch_repetitions: 20
+  primary_contrasts: 6
+  family_alpha: 0.05
+  relative_bias_tolerance: 0.2
+  inference_intervals: 13
+  bootstrap_repetitions: 20000
+  bootstrap_seed: 20261219
+  baseline: U0_NONE
+  oracle_diagnostic: {rho: 0.8, method: TRUEZ_C0}
+  fits: 3400
+  reason: 交絡なし基準との差を補正なしの差で割り、80%以上の偏り除去を零点近傍の基準とする
+  alternative: 多母数格子・長期T・推定phiの追加は別登録とする
+implementation:
+  e1_runner: src/e1_bsens_run.py
+  e2_runner: src/e2_rho_sweep_run.py
+  common: src/e1e2_common.py
+  e1_out: results/e1_bsens_20261207
+  e2_out: results/e2_rho_sweep_20261207
+  smoke_out_suffix: _smoke
+  e1_fits_actual: 445
+  smoke_sampler: {draws: 100, tune: 100, retry_draws: 200, retry_tune: 200}
+  reason: 登録のrunner名・出力先を依頼者の指定に合わせ、smokeを本番と別の置き場にする（E1の8節、E2の10節）
+  alternative: src/e1_e2_runner.py 1本にまとめる案は、E1とE2の再開の鍵を分けるため採らない

@@ -1,0 +1,21 @@
+# raw data is downloaded by data/raw/download.sh (not redistributed)
+data/raw/*.csv
+data/raw/*.xlsx
+data/raw/*.part
+# all outputs are regenerated
+results/
+.venv*/
+__pycache__/
+*.pyc
+.DS_Store
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/main.pdf
+paper/online_appendix.pdf

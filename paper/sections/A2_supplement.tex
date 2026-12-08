@@ -1,0 +1,75 @@
+\section{Supplementary results}\label{app:supp}
+
+This appendix collects results removed from the main text for length. Propositions~\ref{prop:carry} and~\ref{prop:ll} are stated with proof sketches only; Remark~\ref{rem:ll} is numerical.
+
+\subsection{Zeros of the bias and a numerical check}\label{app:supp_zeros}
+\begin{appremark}[Zeros of the bias versus non-uniqueness]\label{rem:zeros}
+The zeros in Proposition~\ref{prop:bias} ($\alpha = 0$ or $\rho = \phi$ for $b = 0$; $\rho = 0$ or $\alpha = \phi = 0$ for $b = \phi$) are points at which the limit \eqref{eq:Bb} exists and equals zero, so the corrected estimator is consistent there.
+They must be distinguished from points at which the denominator $V_A \|c_b\|^2 - \langle a, c_b \rangle^2$ (equal to $Q_0$ for $b = 0$ and proportional to $S_2$ for $b = \phi$) vanishes.
+There $A_t$ is perfectly collinear with $C_t(b)$, the coefficients on $A_t$ and $C_t(b)$ are not unique, and \eqref{eq:Bb} is undefined.
+This can happen only when $\alpha = 0$ and $\tau = 1$ (Lemma~\ref{lem:nondeg} in Appendix~\ref{app:proofs}), and then only for $b = 0$, because with $A_t = Z_t$, $\mathrm{corr}^2(A_t, C_t(b)) = (1 - b\phi)^2/(1 + b^2 - 2b\phi)$, which equals one only at $b = 0$.
+For example, with a linear response, no carryover, and normal spend ($\tau = 1$), $A_t = x_t = Z_t = C_t(0)$; this is why Lemma~\ref{lem:static} requires $\tau < 1$.
+The log response with log-normal spend discussed in Section~\ref{sec:02_structure} is a case of the same kind.
+Finally, $\kappa_c = 0$ is neither: there is no confounding, and the ratio $B(b)/B_{\mathrm{none}}$ is undefined because $B_{\mathrm{none}} = 0$.
+\end{appremark}
+
+\begin{appremark}[Local level and estimated carryover; numerical]\label{rem:ll}
+Proposition~\ref{prop:bias} assumes no local level and a known $\alpha$.
+We evaluated the population limits with the local level removed by stationary generalized least squares ($\kappa = 0.105$) and with $\alpha$ estimated over $[0, 0.99]$, at one parameter point: $\phi = 0.83$, $\alpha = 0.18$, $\tau^2 = 0.87$, $\kappa_c = 0.3$, and $\beta = 1$.
+For $b = 0$, the bias is $-0.044$ at $\rho = 0.7$, zero at $\rho = 0.83$, and $+0.029$ at $\rho = 0.9$.
+For $b = \phi$, the bias is zero at $\rho = 0$ and positive and increasing from $+0.054$ to $+0.301$ over $\rho \in \{0.3, 0.5, 0.7, 0.83, 0.9\}$.
+In this population calculation, the two zeros persisted, as the identities $D_t(\phi) = Z_t$ and $D_t(0) = \varepsilon_t$ suggest; we have not shown that they hold for other estimators or at other parameter points.
+The new information is the signs at $\rho = 0.7$ and $0.9$ and the increase for $b = \phi$.
+The size of the over-correction at small $\rho$ is not stable: at $\rho = 0$ the estimated carryover rate reaches the lower bound of zero, and the ratio $B(0)/B_{\mathrm{none}}$ ranges from $-9.97$ to $-0.61$ as $\kappa_c$ moves from $0.1$ to $0.6$.
+\end{appremark}
+
+\subsection{How the MMM structure changes the variation available to the correction}\label{sec:02_structure}
+
+The bias results concern the limit of the estimator.
+The next two results concern how much of the correction term's variation remains distinct from the other components of the model, which governs the precision of $\gamma$ and $\beta$ in finite samples.
+Let $H(\alpha, \phi) = \sum_{k \ge 1} v_k (1 + \alpha\phi^k)/(1 - \alpha\phi^k)$.
+
+\begin{appproposition}[Carryover and collinearity]\label{prop:carry}
+Let Assumption~\ref{ass:G} hold with $\alpha \in (0, 1)$ known and the carryover in \eqref{eq:carryover} untruncated. Then
+\begin{equation}
+\begin{split}
+\mathrm{corr}(A_t, Z_t) &= \mathrm{corr}(x_t, Z_t) \sqrt{\frac{1 - \alpha^2}{(1 - \alpha\phi)^2 H(\alpha, \phi)}}, \\
+\mathrm{corr}(A_t, \varepsilon_t) &= \mathrm{corr}(x_t, \varepsilon_t) \sqrt{\frac{1 - \alpha^2}{H(\alpha, \phi)}}.
+\end{split}\label{eq:carrycorr}
+\end{equation}
+(a) Innovation term: if $\phi \ge 0$, then $|\mathrm{corr}(A_t, \varepsilon_t)| < |\mathrm{corr}(x_t, \varepsilon_t)|$ for every $g$.
+(b) Contemporaneous term: if $\phi \in (0, 1)$ and spend is non-normal ($v_1 < 1$), then $|\mathrm{corr}(A_t, Z_t)| > |\mathrm{corr}(x_t, Z_t)|$ for all sufficiently small $\alpha > 0$.
+If $\phi \le 0$ or $\alpha \ge 2\phi/(1 + \phi^2)$, then $|\mathrm{corr}(A_t, Z_t)| < |\mathrm{corr}(x_t, Z_t)|$ for every $g$.
+\end{appproposition}
+
+\noindent\emph{Proof sketch.}
+By Mehler's formula, $\mathrm{Cov}(x_{t-l}, Z_t) = c_1 \phi^l$, so $\mathrm{Cov}(A_t, Z_t) = c_1(1 - \alpha)/(1 - \alpha\phi)$, and $\mathrm{Var}(A_t) = (1 - \alpha)^2 H(\alpha, \phi)/(1 - \alpha^2)$, using $\sum_{l, m \ge 0} \alpha^{l+m} r^{|l-m|} = (1 + \alpha r)/\{(1 - \alpha^2)(1 - \alpha r)\}$.
+Because $\varepsilon_t$ is uncorrelated with past spend, the normalization in \eqref{eq:carryover} gives $\mathrm{Cov}(A_t, \varepsilon_t) = (1 - \alpha)\mathrm{Cov}(x_t, \varepsilon_t)$; the factor $1 - \alpha$ cancels against the same factor in the standard deviation of $A_t$, which gives \eqref{eq:carrycorr}.
+When $\phi \ge 0$, every term of $H(\alpha, \phi)$ is at least one, so $H(\alpha, \phi) \ge 1 > 1 - \alpha^2$, which gives (a).
+When $\phi \le 0$, each term of $H(\alpha, \phi)$ is at least $(1 + \alpha\phi)/(1 - \alpha\phi)$, so $(1 - \alpha\phi)^2 H(\alpha, \phi) \ge 1 - \alpha^2\phi^2 > 1 - \alpha^2$, which gives the case $\phi \le 0$ of the last statement in (b).
+For (b), $\mathrm{corr}^2(A_t, Z_t) = v_1\{1 + 2\alpha(\phi - \varrho_x) + O(\alpha^2)\}$ with $\varrho_x = \sum_k v_k \phi^k = \mathrm{corr}(x_t, x_{t-1}) < \phi$ when $v_1 < 1$.
+The bound $2\phi/(1 + \phi^2)$ is the limit of the order-$k$ condition as $k \to \infty$ and is attained only in that limit. \hfill$\square$
+
+Proposition~\ref{prop:carry} concerns carried-over spend alone with $\alpha$ known.
+When $\alpha$ is estimated, the derivative $\partial A_t/\partial\alpha$ enters as an additional direction, and in our data this direction, not carryover itself, gives the largest single reduction in the variation of the correction term.
+
+\begin{appproposition}[Local level]\label{prop:ll}
+Let Assumption~\ref{ass:G} hold with linear response, a local level with $\kappa > 0$ removed by generalized least squares with known $\kappa$, and a white correction term.
+As $T \to \infty$, the share of the variance of the correction term that remains after the local level is removed, before any other regressor is partialled out, converges to
+\begin{equation}
+\bar w(\kappa) = 1 - \sqrt{\frac{\kappa}{\kappa + 4}}. \label{eq:wbar}
+\end{equation}
+\end{appproposition}
+
+\noindent\emph{Proof sketch.}
+After first differencing, the error has spectrum $\sigma^2(\kappa + |1 - e^{i\omega}|^2)$, so generalized least squares is asymptotically least squares with frequency weights $w(\omega) = 4\sin^2(\omega/2)/\{\kappa + 4\sin^2(\omega/2)\}$.
+For a white term the share is $(2\pi)^{-1}\int_{-\pi}^{\pi} w(\omega)\, d\omega = 1 - \kappa/\sqrt{\kappa^2 + 4\kappa}$. \hfill$\square$
+
+The bound does not depend on $T$: more weeks shrink sampling error but do not raise the share.
+At $\kappa = 0.105$, the median in our data, $\bar w = 0.84$.
+Proposition~\ref{prop:ll} covers the local level only; we have no corresponding result for seasonality.
+
+Two further structural results are known and are used only as background.
+With a log response in spend and log-normal spend, the effect is not identified by the contemporaneous correction, a corollary of the non-identification of copula corrections when the transformed regressor is normal \citep{yang2025addressing}.
+For saturation without carryover, the identifying variation is governed by how far the composition of the response and $g$ is from a linear function of $Z_t$, so non-normal spend is neither necessary nor sufficient \citep[see also][]{haschka2023endogeneity}.
+

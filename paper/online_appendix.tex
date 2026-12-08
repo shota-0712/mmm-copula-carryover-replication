@@ -1,0 +1,285 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\thesection}{OA.\arabic{section}}
+\renewcommand{\theequation}{OA.\arabic{equation}}
+\theoremstyle{plain}
+\newtheorem{oalemma}{Lemma}
+\renewcommand{\theoalemma}{OA\arabic{oalemma}}
+\newtheorem{oaproposition}{Proposition}
+\renewcommand{\theoaproposition}{OA\arabic{oaproposition}}
+\title{Online Appendix to ``Validity Conditions for Gaussian Copula Endogeneity Correction in Marketing Mix Models: Adstock-Induced Bias''}
+\date{}
+\author{}
+
+\usepackage{booktabs}
+\input{numbers}
+\begin{document}
+\maketitle
+
+\noindent This appendix proves Lemma~2 and Propositions~1 and~2 of the main text and states and proves Proposition~\ref{prop:lags}.
+Assumption~1 (G) and Assumption~2 (D) are those of the main text.
+Longer versions, including the proof of Lemma~\ref{lem:staticgls}, are in the replication repository.
+
+\section{Preliminaries}\label{app:prelim}
+
+Under Assumptions~1 and~2, $Z_t = \phi Z_{t-1} + \varepsilon_t$, $x_t = g(Z_t) = \sum_{k \ge 1} c_k \mathrm{He}_k(Z_t)$, $v_k = k!\, c_k^2$, $\tau = c_1$, $D_t(\rho) = \sum_{k \ge 0} \rho^k \varepsilon_{t-k}$, $A_t = (1 - \alpha)\sum_{k \ge 0}\alpha^k x_{t-k}$, $C_t(b) = Z_t - bZ_{t-1}$, and
+\[
+U_t = \sum_{k \ge 0} \rho^k (\kappa_c \varepsilon_{t-k} + \zeta_{t-k}) = \kappa_c D_t(\rho) + \tilde U_t, \qquad \tilde U_t = \sum_{k \ge 0} \rho^k \zeta_{t-k},
+\]
+with $\{\tilde U_t\}$ independent of $\{Z_s\}$.
+All these processes are fixed measurable functions of the i.i.d.\ sequence $\{(\varepsilon_t, \zeta_t, e_t)\}$, hence stationary and ergodic, and sample means of products converge almost surely to their expectations when these are finite.
+Define
+\begin{align*}
+V_A &= \frac{1 - \alpha}{1 + \alpha} \sum_{k \ge 1} v_k \frac{1 + \alpha \phi^k}{1 - \alpha \phi^k}, &
+\langle a, k_\rho \rangle &= \frac{\tau (1 - \alpha)(1 - \phi^2)}{(1 - \alpha\rho)(1 - \phi\rho)}, \\
+\langle a, c_b \rangle &= \frac{\tau (1 - \alpha)\{1 - b(\alpha + \phi - \alpha\phi^2)\}}{1 - \alpha\phi}, &
+\| c_b \|^2 &= 1 + b^2 - 2b\phi, \\
+\langle c_b, k_\rho \rangle &= \frac{(1 - \phi^2)(1 - b\rho)}{1 - \phi\rho}.
+\end{align*}
+
+\begin{oalemma}[Hermite expansion and Mehler's formula]\label{lem:hermite}
+Let Assumption~1 hold.
+\begin{enumerate}
+\item[(i)] $x_t = \sum_{k \ge 1} c_k \mathrm{He}_k(Z_t)$ in mean square, with $c_1 = \tau > 0$ and $\sum_{k \ge 1} k!\, c_k^2 = 1$.
+\item[(ii)] $\mathrm{Cov}(x_s, x_u) = \sum_{k \ge 1} v_k \phi^{k|s-u|}$ and $\mathrm{Cov}(x_s, Z_u) = \tau \phi^{|s-u|}$ for all $s, u$ (with $0^0 = 1$).
+\item[(iii)] $\mathrm{Cov}(x_{t-l}, \varepsilon_{t-j}) = \tau \phi^{j-l}(1 - \phi^2)$ if $j \ge l$, and $0$ if $j < l$.
+\item[(iv)] Let $r_u = x_u - \tau Z_u$. For all $s$ and $u$ and every $\rho \in (-1, 1)$, $E[r_u] = 0$, $E[r_u Z_s] = 0$, and $E[r_u D_s(\rho)] = 0$.
+\end{enumerate}
+\end{oalemma}
+
+\begin{proof}
+(i) The $\mathrm{He}_k$ are orthogonal in $L^2(N(0,1))$ with $E[\mathrm{He}_k(Z_t)^2] = k!$, so $c_k = E[x_t \mathrm{He}_k(Z_t)]/k!$; standardization gives $c_0 = 0$ and $\sum_{k \ge 1} k!\, c_k^2 = 1$.
+Since $\mathrm{He}_1(z) = z$, $c_1 = \mathrm{corr}(x_t, Z_t)$, and $c_1 = E[(x_t - g_0) Z_t] > 0$ because $g$ is strictly increasing, where $g_0$ is the value of the standardized $g$ at $0$.
+(ii) $(Z_s, Z_u)$ is standard bivariate normal with correlation $\phi^{|s-u|}$, and Mehler's formula gives $E[\mathrm{He}_j(Z_s)\mathrm{He}_k(Z_u)] = \delta_{jk}\, k!\, \phi^{k|s-u|}$; the covariances follow term by term.
+(iii) For $j < l$, $x_{t-l}$ is independent of $\varepsilon_{t-j}$; for $j \ge l$, write $\varepsilon_{t-j} = Z_{t-j} - \phi Z_{t-j-1}$ and apply (ii).
+(iv) $Z_s$, $D_s(\rho)$, and $Z_u$ are jointly Gaussian with mean zero, so $E[Z_s \mid Z_u] = \phi^{|s-u|} Z_u$ and $E[D_s(\rho) \mid Z_u] = \mathrm{Cov}(D_s(\rho), Z_u)\, Z_u$.
+Since $r_u$ is a function of $Z_u$, both expectations reduce to multiples of $E[r_u Z_u] = E[x_u Z_u] - \tau = 0$, and $E[r_u] = 0$.
+\end{proof}
+
+\begin{oalemma}[Covariances]\label{lem:cov}
+Let Assumption~1 hold, $\alpha \in [0, 1)$, $b \in \mathbb{R}$, and $\rho \in (-1, 1)$, and let $\Lambda = \phi + \alpha(1 - \phi^2)$.
+Then $\mathrm{Var}(A_t) = V_A$, $\mathrm{Cov}(A_t, D_t(\rho)) = \langle a, k_\rho \rangle$, $\mathrm{Cov}(A_t, C_t(b)) = \langle a, c_b \rangle = \tau(1 - \alpha)(1 - b\Lambda)/(1 - \alpha\phi)$, $\mathrm{Var}(C_t(b)) = \|c_b\|^2 > 0$, and $\mathrm{Cov}(C_t(b), D_t(\rho)) = \langle c_b, k_\rho \rangle$.
+Under Assumption~2, in addition, $\mathrm{Cov}(A_t, U_t) = \kappa_c \langle a, k_\rho \rangle$ and $\mathrm{Cov}(C_t(b), U_t) = \kappa_c \langle c_b, k_\rho \rangle$.
+\end{oalemma}
+
+\begin{proof}
+All double series converge absolutely. For $|s| < 1$,
+\begin{equation}
+\sum_{l, m \ge 0} \alpha^{l+m} s^{|l-m|} = \frac{1 + \alpha s}{(1 - \alpha^2)(1 - \alpha s)}. \label{eq:A-dsum}
+\end{equation}
+With $s = \phi^k$ and Lemma~\ref{lem:hermite}(ii), this gives $\mathrm{Var}(A_t) = V_A$.
+By Lemma~\ref{lem:hermite}(iii), $\mathrm{Cov}(x_{t-l}, D_t(\rho)) = \tau(1 - \phi^2)\rho^l/(1 - \phi\rho)$; summing over $l$ gives $\langle a, k_\rho \rangle$.
+By Lemma~\ref{lem:hermite}(ii), $\mathrm{Cov}(A_t, Z_t) = \tau(1 - \alpha)/(1 - \alpha\phi)$ and
+\[
+\mathrm{Cov}(A_t, Z_{t-1}) = (1 - \alpha)\tau\Bigl(\phi + \frac{\alpha}{1 - \alpha\phi}\Bigr) = \frac{\tau(1 - \alpha)\Lambda}{1 - \alpha\phi},
+\]
+which gives $\langle a, c_b \rangle$.
+Next, $\mathrm{Var}(Z_t - bZ_{t-1}) = (b - \phi)^2 + (1 - \phi^2) > 0$, and $\mathrm{Cov}(Z_t, D_t(\rho)) = (1 - \phi^2)/(1 - \phi\rho)$ and $\mathrm{Cov}(Z_{t-1}, D_t(\rho)) = \rho(1 - \phi^2)/(1 - \phi\rho)$ give $\langle c_b, k_\rho \rangle$.
+Finally, $A_t$ and $C_t(b)$ are functions of $\{Z_s\}$, which is independent of $\tilde U_t$.
+\end{proof}
+
+\begin{oalemma}[Non-degeneracy]\label{lem:nondeg}
+Let Assumption~1 hold with $\alpha \in [0, 1)$.
+If $\tau < 1$ or $\alpha > 0$, then $V_A\|c_b\|^2 - \langle a, c_b \rangle^2 > 0$ for every $b \in \mathbb{R}$; in particular, $Q_0 > 0$ and $S_2 > 0$ in Proposition~2.
+\end{oalemma}
+
+\begin{proof}
+Let $A^{(1)}_t = \tau(1 - \alpha)\sum_l \alpha^l Z_{t-l}$, the first-order Hermite component of $A_t$; the remainder is uncorrelated with every linear function of $\{Z_s\}$.
+If $\tau < 1$, the remainder has positive variance, and Cauchy--Schwarz gives $\mathrm{Cov}(A_t, C_t(b))^2 \le \mathrm{Var}(A^{(1)}_t)\,\|c_b\|^2 < V_A \|c_b\|^2$.
+If $\tau = 1$ and $\alpha > 0$, perfect correlation would require $A_t = c\, C_t(b)$; matching the coefficients of $\varepsilon_t$, $\varepsilon_{t-1}$, and $\varepsilon_{t-2}$ yields a difference of $(1 - \alpha)\alpha^2 \neq 0$, a contradiction.
+\end{proof}
+
+\begin{oalemma}[Limit of the least-squares coefficient]\label{lem:ols}
+Let $(A_t, C_t, \eta_t)$ be stationary and ergodic with finite second moments, let $\mathrm{Var}(A_t)\mathrm{Var}(C_t) - \mathrm{Cov}(A_t, C_t)^2 > 0$, and let $y_t = \beta A_t + \eta_t$.
+Then the least-squares coefficient on $A_t$ in a regression of $y_t$ on an intercept, $A_t$, and $C_t$ satisfies
+\begin{equation}
+\hat\beta - \beta \;\to_p\; \frac{\mathrm{Cov}(A_t, \eta_t)\mathrm{Var}(C_t) - \mathrm{Cov}(A_t, C_t)\mathrm{Cov}(C_t, \eta_t)}{\mathrm{Var}(A_t)\mathrm{Var}(C_t) - \mathrm{Cov}(A_t, C_t)^2}. \label{eq:A-ols}
+\end{equation}
+\end{oalemma}
+
+\begin{proof}
+By the Frisch--Waugh--Lovell theorem and the ergodic theorem, the sample covariance matrix of $(A_t, C_t)$ and their sample covariances with $\eta_t$ converge almost surely; the population matrix is nonsingular.
+\end{proof}
+
+\section{Proof of Lemma 2}\label{app:static}
+
+Apply Lemma~\ref{lem:ols} with $A_t = x_t$, $C_t = Z_t$, and $\eta_t = U_t + e_t$; non-degeneracy holds because $1 - \tau^2 > 0$.
+With $x_t = \tau Z_t + r_t$, the numerator of \eqref{eq:A-ols} equals $\mathrm{Cov}(r_t, \eta_t)$.
+It is zero because $e_t$ and $\tilde U_t$ are independent of $\{Z_s\}$ and $E[r_t D_t(\rho)] = 0$ by Lemma~\ref{lem:hermite}(iv).
+Hence the limit is $0$ for every $\rho \in (-1, 1)$. \hfill$\square$
+
+\medskip
+The proof uses the orthogonality in Lemma~\ref{lem:hermite}(iv) only at $s = u$.
+With a local level, $y_t = \mu_t + \beta x_t + U_t + e_t$, $\mu_t = \mu_{t-1} + q z_t$, $\kappa = q^2/\sigma^2$, let $\Sigma_\mu$ have entries $\min(s, t)$ and, for fixed $\kappa' \ge 0$ and $s_0 \ge 0$,
+\[
+W_T = (I_T + \kappa'\Sigma_\mu + s_0\mathbf{1}\mathbf{1}^\top)^{-1}.
+\]
+Let $\hat\beta_T$ be the generalized least-squares coefficient on $x_t$ in a regression of $y$ on $[\mathbf{1}, x, Z]$ with weight $W_T$.
+Condition (X) requires that $(\zeta_t, e_t, z_t)$ be i.i.d.\ over $t$ with finite variance and independent of $\{Z_s\}$, with $e_t$ and $z_t$ independent, $E[e_t] = E[z_t] = 0$, $\mathrm{Var}(e_t) = \sigma^2 > 0$, and $\mathrm{Var}(z_t) = 1$; the initial level $\mu_0$ is a constant or a random variable with finite variance independent of $\{Z_s\}$.
+
+\begin{oalemma}[Lemma~2 under generalized least squares]\label{lem:staticgls}
+Let Assumptions~1 and~2 hold with $\alpha = 0$ and $\tau < 1$, let the outcome include the local level, and let (X) hold.
+(a) For every $T \ge 1$ and every deterministic symmetric positive definite weight, the population generalized least-squares coefficient on $x$ equals $\beta$ for every $\rho \in (-1, 1)$.
+(b) If $\kappa' > 0$, or if $\kappa' = \kappa = 0$, then $\hat\beta_T \to_p \beta$ as $T \to \infty$, for every $\rho \in (-1, 1)$.
+\end{oalemma}
+
+\noindent The proof uses Lemma~\ref{lem:hermite}(iv) at all pairs of dates; it covers neither $\kappa' = 0$ with $\kappa > 0$ nor a weight with an estimated $\kappa$.
+
+\section{Proof of Proposition 2}\label{app:bias}
+
+Proposition~2 states, for $\hat\beta(b)$ the least-squares coefficient on $A_t$ in a regression of $y_t$ on an intercept, $A_t$, and $C_t(b)$, that
+\begin{equation}
+\hat\beta(b) - \beta \;\to_p\; B(b) = \kappa_c \, \frac{\langle a, k_\rho \rangle \|c_b\|^2 - \langle a, c_b \rangle \langle c_b, k_\rho \rangle}{V_A \|c_b\|^2 - \langle a, c_b \rangle^2}, \label{eq:Bb}
+\end{equation}
+with $B_{\mathrm{none}} = \kappa_c \langle a, k_\rho \rangle / V_A$,
+\begin{equation}
+B(0) = \frac{\kappa_c \tau (1 - \alpha)(1 - \phi^2)\, \alpha (\rho - \phi)}{(1 - \phi\rho)(1 - \alpha\rho)(1 - \alpha\phi)\, Q_0}, \qquad
+\frac{B(\phi)}{B_{\mathrm{none}}} = \frac{\rho\,(\alpha + \phi - \alpha\phi\rho)}{S_2}, \label{eq:B0}
+\end{equation}
+where $Q_0 = V_A - \tau^2(1 - \alpha)^2/(1 - \alpha\phi)^2$ and $S_2 = 1 - \mathrm{corr}^2(A_t, C_t(\phi))$.
+
+\begin{proof}
+\emph{General limit.} The denominator of \eqref{eq:Bb} is non-zero by assumption, so Lemma~\ref{lem:ols} applies; Lemma~\ref{lem:cov} gives $\mathrm{Cov}(A_t, \eta_t) = \kappa_c\langle a, k_\rho\rangle$ and $\mathrm{Cov}(C_t(b), \eta_t) = \kappa_c\langle c_b, k_\rho\rangle$, hence \eqref{eq:Bb}. With $A_t$ alone, the limit is $B_{\mathrm{none}}$.
+
+\emph{Part (a).} For $b = 0$, the denominator is $Q_0$ and the numerator is
+\[
+\frac{\tau(1 - \alpha)(1 - \phi^2)}{1 - \phi\rho}\Bigl(\frac{1}{1 - \alpha\rho} - \frac{1}{1 - \alpha\phi}\Bigr)
+= \frac{\tau(1 - \alpha)(1 - \phi^2)\,\alpha(\rho - \phi)}{(1 - \phi\rho)(1 - \alpha\rho)(1 - \alpha\phi)}.
+\]
+All factors except $\alpha(\rho - \phi)$ are non-zero, so $B(0) = 0$ if and only if $\alpha = 0$ or $\rho = \phi$.
+Since $Q_0 = V_A(1 - \mathrm{corr}^2(A_t, Z_t)) > 0$ and the other factors are positive for $\kappa_c > 0$ and $\alpha \ge 0$, $B(0)$ has the sign of $\rho - \phi$ when $\alpha > 0$, and $B_{\mathrm{none}} > 0$.
+
+\emph{Part (b).} For $b = \phi$, $\|c_\phi\|^2 = \langle c_\phi, k_\rho\rangle = 1 - \phi^2$ and $\langle a, c_\phi\rangle = \tau(1 - \alpha)(1 - \phi^2)$, because $1 - \phi\Lambda = (1 - \phi^2)(1 - \alpha\phi)$.
+The denominator is $(1 - \phi^2)V_A S_2$ and the numerator $(1 - \phi^2)\langle a, k_\rho\rangle\{1 - (1 - \alpha\rho)(1 - \phi\rho)\}$, and $1 - (1 - \alpha\rho)(1 - \phi\rho) = \rho(\alpha + \phi - \alpha\phi\rho)$.
+For $\alpha, \phi, \rho \in [0, 1)$, $\alpha + \phi - \alpha\phi\rho \ge \alpha + \phi(1 - \alpha) \ge 0$, with equality if and only if $\alpha = \phi = 0$; so the ratio is non-negative and vanishes if and only if $\rho = 0$ or $\alpha = \phi = 0$.
+\end{proof}
+
+\section{Proof of Proposition 1}\label{app:general}
+
+Let $A^w_t = \sum_{k \ge 0} w_k x_{t-k}$ with $w_k \ge 0$, $\sum_k w_k = 1$, and $\mathcal{W}(z) = \sum_{k \ge 0} w_k z^k$; geometric carryover has $\mathcal{W}(z) = (1 - \alpha)/(1 - \alpha z)$.
+Proposition~1 states that, with $\tilde A_t = A^w_t - \tau\mathcal{W}(\phi)Z_t$ and $\mathrm{Var}(\tilde A_t) > 0$,
+\begin{equation}
+\hat\beta^w(0) - \beta \;\to_p\; B^w(0) = \frac{\kappa_c\,\tau(1 - \phi^2)\,\{\mathcal{W}(\rho) - \mathcal{W}(\phi)\}}{(1 - \phi\rho)\,\mathrm{Var}(\tilde A_t)}. \label{eq:A-Bgen}
+\end{equation}
+
+\begin{proof}
+By Lemma~\ref{lem:hermite}(ii), $\mathrm{Cov}(A^w_t, Z_t) = \tau\mathcal{W}(\phi)$, so $\tilde A_t$ is the residual of $A^w_t$ on $Z_t$ and $\mathrm{Var}(\tilde A_t) = \mathrm{Var}(A^w_t) - \tau^2\mathcal{W}(\phi)^2$.
+By Lemma~\ref{lem:hermite}(iv), $\mathrm{Cov}(x_{t-k}, D_t(\rho)) = \tau\mathrm{Cov}(Z_{t-k}, D_t(\rho)) = \tau\rho^k(1 - \phi^2)/(1 - \phi\rho)$, so
+\[
+\mathrm{Cov}\bigl(x_{t-k} - \tau\phi^k Z_t,\, D_t(\rho)\bigr) = \frac{\tau(1 - \phi^2)}{1 - \phi\rho}\,(\rho^k - \phi^k).
+\]
+Summing with weights $w_k$ gives $\mathrm{Cov}(\tilde A_t, D_t(\rho)) = \tau(1 - \phi^2)\{\mathcal{W}(\rho) - \mathcal{W}(\phi)\}/(1 - \phi\rho)$, and $\mathrm{Cov}(\tilde A_t, U_t + e_t) = \kappa_c\mathrm{Cov}(\tilde A_t, D_t(\rho))$.
+Lemma~\ref{lem:ols}, whose non-degeneracy condition is $\mathrm{Var}(\tilde A_t) > 0$, gives \eqref{eq:A-Bgen}.
+If $w_k > 0$ for some $k \ge 1$, $\mathcal{W}'(z) = \sum_{k \ge 1}kw_k z^{k-1} > 0$ on $(0, 1)$, so for $\phi, \rho \in [0, 1)$ the limit is zero only at $\rho = \phi$ and has the sign of $\kappa_c(\rho - \phi)$.
+If $w_0 = 1$, $\mathcal{W} \equiv 1$ and the limit is zero for every $\rho$.
+For geometric weights, $\mathrm{Var}(\tilde A_t) = Q_0$ and \eqref{eq:A-Bgen} reduces to $B(0)$ in \eqref{eq:B0}.
+\end{proof}
+
+\section{The lag coefficient}\label{app:lags}
+
+Let $\Lambda = \phi + \alpha(1 - \phi^2)$, $S(b) = 1 - \mathrm{corr}^2(A_t, C_t(b))$, and
+\begin{equation}
+\begin{split}
+Q(b) &= a_2 b^2 + a_1 b + a_0, \\
+a_2 &= (1 - \alpha\phi) - \rho\Lambda(1 - \alpha\rho), \\
+a_1 &= -2\phi(1 - \alpha\phi) + (\Lambda + \rho)(1 - \alpha\rho), \\
+a_0 &= \alpha(\rho - \phi).
+\end{split}\label{eq:A-Q}
+\end{equation}
+
+\begin{oaproposition}[Collinearity-minimizing and bias-removing lags]\label{prop:lags}
+Let the conditions of Proposition~2 hold (including $\kappa_c \neq 0$ from Assumption~2), and let $\alpha \in (0, 1)$, $\phi \in (0, 1)$, $\alpha(1 + \phi) < 1$, and $\rho \in (-1, 1)$.
+Then $S(b) > 0$ and $B(b)$ is defined for every $b \in \mathbb{R}$, and:
+\begin{enumerate}
+\item[(a)] Over $b \in \mathbb{R}$, $S(b)$ is uniquely maximized at $b_S = 1/\Lambda > 1$, where $S(b_S) = 1$ and $B(b_S) = B_{\mathrm{none}} \neq 0$.
+Over $b \in [0, \phi]$, $S(b)$ is strictly increasing, so its maximizer on $[0, \phi]$ is $b = \phi$, where $B(\phi) = 0$ if and only if $\rho = 0$.
+\item[(b)] $B(b) = 0$ if and only if $Q(b) = 0$. The coefficients of $Q$ depend only on $(\alpha, \phi, \rho)$, so the zeros of $B$ do not depend on the distribution of spend ($\tau$ and $v_k$).
+\item[(c)] On $[0, \phi]$, $B$ has a zero if and only if $\rho \in [0, \phi]$.
+For $\rho \in [0, \phi]$ the zero is unique; denote it $b_B(\rho)$. Then $b_B(0) = \phi$, $b_B(\phi) = 0$, and $b_B$ is strictly decreasing on $[0, \phi]$.
+\item[(d)] If $\rho \in (\phi, 1)$, every real zero of $B$ is negative.
+\item[(e)] If $\rho \in [0, \phi]$, then $b_B(\rho) \le \phi < 1 < b_S$ and $b_S - b_B(\rho) \ge (1 - \phi^2)(1 - \alpha\phi)/\Lambda$, with equality if and only if $\rho = 0$.
+\end{enumerate}
+\end{oaproposition}
+
+\begin{proof}
+Here $0 < \Lambda < 1$ because $\alpha(1 + \phi) < 1$, and Lemma~\ref{lem:nondeg} gives $S(b) > 0$.
+
+\emph{(a)} By Lemma~\ref{lem:cov},
+\begin{equation}
+1 - S(b) = \frac{\tau^2(1 - \alpha)^2}{(1 - \alpha\phi)^2 V_A}\, h(b), \qquad h(b) = \frac{(1 - b\Lambda)^2}{1 + b^2 - 2b\phi}. \label{eq:A-S}
+\end{equation}
+Since $h \ge 0$ with equality only at $b = 1/\Lambda$, $S$ is maximized there, where $\langle a, c_{b_S}\rangle = 0$ and $B(b_S) = B_{\mathrm{none}}$.
+Differentiating,
+\[
+h'(b) = \frac{2(1 - b\Lambda)\{(\phi - \Lambda) + (\phi\Lambda - 1)b\}}{(1 + b^2 - 2b\phi)^2},
+\]
+which is negative on $[0, \phi]$ because $\phi - \Lambda = -\alpha(1 - \phi^2) < 0$; the statement at $b = \phi$ follows from Proposition~2(b), since $\alpha + \phi - \alpha\phi\rho > 0$ for every $\rho \in (-1, 1)$.
+
+\emph{(b)} By Lemma~\ref{lem:cov}, the numerator of \eqref{eq:Bb} is
+\[
+F\,\bigl\{(1 - \alpha\phi)(1 + b^2 - 2b\phi) - (1 - \alpha\rho)(1 - b\Lambda)(1 - b\rho)\bigr\} = F\, Q(b),
+\]
+with $F = \tau(1 - \alpha)(1 - \phi^2)/[(1 - \phi\rho)(1 - \alpha\rho)(1 - \alpha\phi)] > 0$, and the other factors of $B(b)$ are non-zero.
+
+\emph{Positivity of $a_2$.} If $\rho \le 0$, $a_2 \ge 1 - \alpha\phi > 0$. If $\rho > 0$, $a_2 > (1 - \rho) - \alpha(\phi - \rho^2)$, which is positive if $\phi \le \rho^2$; otherwise $\alpha < 1/(1 + \phi)$ and $(1 - \rho)(1 + \phi) - (\phi - \rho^2) = (1 - \rho)^2 + \rho(1 - \phi) \ge 0$ give $a_2 > 0$. Hence $Q$ is strictly convex.
+
+\emph{End values.} $Q(0) = \alpha(\rho - \phi)$ and $Q(\phi) = (1 - \phi^2)(1 - \alpha\phi)\,\rho(\alpha + \phi - \alpha\phi\rho)$.
+
+\emph{(c)} For $\rho \in [0, \phi)$, $Q(0) < 0 \le Q(\phi)$ and the product of the roots is $a_0/a_2 < 0$, so exactly one root lies in $(0, \phi]$, equal to $\phi$ only if $\rho = 0$.
+For $\rho = \phi$, $Q(0) = 0$ and the other root $-a_1/a_2$ is negative because $a_1 = \alpha(1 - \phi^2)(1 - \alpha\phi) > 0$.
+For $\rho < 0$, $Q$ is convex and negative at both ends of $[0, \phi]$, hence negative on it; for $\rho > \phi$, see (d).
+For monotonicity, on $[0, \phi]^2$,
+\[
+\frac{\partial Q}{\partial\rho} = (1 - b\Lambda)\{\alpha(1 - b\rho) + b(1 - \alpha\rho)\} > 0,
+\]
+and $\partial Q/\partial b = a_2(b_B - b_-) > 0$ at $b_B$, where $b_- < 0$ is the other root; the implicit function theorem gives $b_B' < 0$.
+
+\emph{(d)} For $\rho \in (\phi, 1)$, $a_0 > 0$ and $a_2 > 0$, and $a_1$ is concave in $\rho$ with $a_1(\phi) = \alpha(1 - \phi^2)(1 - \alpha\phi) > 0$ and $a_1(1) = (1 - \phi)\{1 - \alpha\phi - \alpha^2(1 + \phi)\} > 0$; so all coefficients are positive and any real roots are negative.
+
+\emph{(e)} By (c), $b_S - b_B(\rho) \ge b_S - \phi = (1 - \phi\Lambda)/\Lambda = (1 - \phi^2)(1 - \alpha\phi)/\Lambda$, with equality if and only if $\rho = 0$.
+\end{proof}
+
+\section{Scope notes}\label{app:scope}
+
+The zeros in Propositions~1 and~2 are points at which the limit exists and equals zero.
+They differ from points at which the denominator of \eqref{eq:Bb} vanishes, where $A_t$ and $C_t(b)$ are perfectly collinear; by Lemma~\ref{lem:nondeg}, this requires $\alpha = 0$ and $\tau = 1$.
+
+Proposition~2 assumes no local level and a known $\alpha$.
+We evaluated the population limits numerically with the local level removed by stationary generalized least squares ($\kappa = 0.105$) and $\alpha$ estimated over $[0, 0.99]$, at one parameter point ($\phi = 0.83$, $\alpha = 0.18$, $\tau^2 = 0.87$, $\kappa_c = 0.3$, $\beta = 1$).
+For $b = 0$, the bias is $-0.044$ at $\rho = 0.7$, zero at $\rho = 0.83$, and $+0.029$ at $\rho = 0.9$; for $b = \phi$, it is zero at $\rho = 0$ and increases from $+0.054$ to $+0.301$ over $\rho \in \{0.3, 0.5, 0.7, 0.83, 0.9\}$.
+These values are numerical, hold at this point only, and are not part of any proposition.
+
+\section{Supplementary simulation results}\label{app:sim}
+
+Table~\ref{tab:e2err} gives, as a post hoc summary, the errors of the simulation in Section~3 of the main text relative to the generating value $\beta = 0.5$ and their spread across replications.
+
+\begin{table}[h]
+\centering
+\caption{Unregistered descriptive summary (specified before inspecting results; not used for any judgement in Table~1 of the main text). Mean error of the posterior median of $\beta$ relative to the generating value $\beta = 0.5$, with the standard deviation across replications in parentheses, over the replications in which NONE, C0, and C$\phi$ all converged at that $\rho$. The reference is the confounding-free fit ($U = 0$) over all its converged replications.}
+\label{tab:e2err}
+\small
+\begin{tabular}{lcccc}
+\toprule
+$\rho$ & Replications & NONE & C0 & C$\phi$ \\
+\midrule
+0 & \EtwoNcomZero & \EtwoErrNoneZero{} (\EtwoSDNoneZero) & \EtwoErrCzeroZero{} (\EtwoSDCzeroZero) & \EtwoErrCphiZero{} (\EtwoSDCphiZero) \\
+0.3 & \EtwoNcomThree & \EtwoErrNoneThree{} (\EtwoSDNoneThree) & \EtwoErrCzeroThree{} (\EtwoSDCzeroThree) & \EtwoErrCphiThree{} (\EtwoSDCphiThree) \\
+0.6 & \EtwoNcomSix & \EtwoErrNoneSix{} (\EtwoSDNoneSix) & \EtwoErrCzeroSix{} (\EtwoSDCzeroSix) & \EtwoErrCphiSix{} (\EtwoSDCphiSix) \\
+0.8 & \EtwoNcomEight & \EtwoErrNoneEight{} (\EtwoSDNoneEight) & \EtwoErrCzeroEight{} (\EtwoSDCzeroEight) & \EtwoErrCphiEight{} (\EtwoSDCphiEight) \\
+0.95 & \EtwoNcomNineFive & \EtwoErrNoneNineFive{} (\EtwoSDNoneNineFive) & \EtwoErrCzeroNineFive{} (\EtwoSDCzeroNineFive) & \EtwoErrCphiNineFive{} (\EtwoSDCphiNineFive) \\
+\midrule
+Reference ($U = 0$) & \EtwoNRef & \multicolumn{3}{c}{\EtwoErrRef{} (\EtwoSDRef)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Earlier checks}
+Two earlier preregistered experiments with the same production estimator used semi-synthetic data built from the observed spend of brand--channel pairs; neither was designed to test the propositions.
+With confounding that depends only on the current normal score (24 pairs, 12 replications), the median over pairs of the ratio of the root mean squared error of the relative error of mROAS with the contemporaneous term to that without correction was 0.98 (90\% interval from resampling pairs, [0.89, 1.21]); with persistent demand confounding ($\rho = 0.9$, 8 replications), it was 1.41 [1.27, 1.87].
+A quasi-differencing variant inspired by Yang et al.\ (2024), not their estimator, compared with the innovation term entered for every channel, had a median ratio of mean squared errors of 1.043 (20 pairs, 50 replications, $\rho = 0.8$; 90\% interval from resampling replications [0.859, 1.211], from resampling brands [0.632, 1.569]); its direction cannot be determined.
+
+\paragraph{Post hoc tabulation for the empirical application}
+In a post hoc tabulation not in the preregistration, adding both the uncorrected fit and the carried-over-spend term to the five terms gave \EonePHCrossAny{} crossing pairs at $g = 0.4$; of the pairs that newly crossed, \EonePHNoneOnly{} did so only through the uncorrected fit, \EonePHCAOnly{} only through the carried-over-spend term (\EonePHCAOnlyZF{} of them without zero weeks), and \EonePHBothNew{} through both.
+\end{document}

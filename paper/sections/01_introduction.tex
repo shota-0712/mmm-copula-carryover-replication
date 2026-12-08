@@ -1,0 +1,33 @@
+\section{Introduction}\label{sec:01_introduction}
+
+Marketing mix models (MMMs) estimate the sales effect of advertising from weekly time series, and firms use them to allocate media budgets.
+Current Bayesian implementations represent the carryover of advertising across weeks (adstock) and its saturating response \citep{jin2017bayesian,googlemeridian}.
+Spend is endogenous when managers raise it in weeks of high expected demand that the analyst does not observe.
+Instruments for media spend are rarely available, and those used in marketing applications are often weak \citep{rossi2014even}.
+Gaussian copula control functions \citep{park2012handling} offer an instrument-free alternative: a generated regressor, the normal score of the endogenous regressor, is added to the model, and identification relies on the non-normality of that regressor.
+Subsequent work relaxed its assumptions \citep{yang2025addressing}, derived its asymptotics \citep{breitung2024asymptotic}, examined its finite-sample performance \citep{becker2022revisiting,eckert2023addressing}, and condensed practice into a guide \citep{qian2026practical}.
+
+This evidence comes mostly from static settings \citep[Section~5]{haschka2026copula}.
+In an MMM, two features are absent from those settings: advertising carries over to later weeks, and the unobserved demand shocks that drive spend are themselves persistent.
+To our knowledge, no study has characterized whether the static validity conditions of the copula correction survive these two features.
+
+We ask how carryover changes the conditions under which a copula correction removes the bias of the advertising effect.
+Our answer is that, under the assumed Gaussian dynamic confounding process, carryover changes the validity conditions of the static copula control function.
+Applications build the term from current spend \citep{guitart2018advertising} or from carried-over spend \citep{vanewijk2021online,guitart2021impact}, and the methodological studies cited above, as far as we have read them, give no guidance on this choice.
+We analyze the first construction, as in our empirical model, and compare the second only in secondary analyses (Section~\ref{sec:02_terms}).
+
+We make three contributions.
+First, for any non-negative carryover weights with generating function $\mathcal{W}$, the large-sample bias of the advertising effect after the contemporaneous correction is $\{\mathcal{W}(\rho) - \mathcal{W}(\phi)\}/(1 - \phi\rho)$ times a factor free of $\rho$, where $\rho$ is the persistence of the confounder and $\phi$ that of the normal score of spend (Proposition~\ref{prop:main}).
+Without carryover the correction is consistent for every $\rho$; with carryover and non-negative persistence, it is consistent only at $\rho = \phi$ and, for positive confounding, over-corrects for $\rho < \phi$.
+A term built from the innovation of the normal score, which removes the persistence of spend, is instead consistent, for geometric carryover and non-negative persistence, only at $\rho = 0$, or for every $\rho$ when $\alpha = \phi = 0$ (Proposition~\ref{prop:bias}).
+These results assume one channel, a linear response, a known carryover rate, no local level, least squares, and $T \to \infty$.
+Second, for geometric carryover with $\alpha, \phi \in (0, 1)$ and $\alpha(1 + \phi) < 1$, within the family of terms between these two, each term is consistent for exactly one $\rho \in [0, \phi]$, and none is consistent for $\rho > \phi$ (\OAlags{} in the \OAname).
+Because $\rho$ is not observed, we suggest reporting the range of marginal returns over this family as a specification sensitivity, not a confidence interval.
+Where the range contains the break-even return, the sign of the estimated incremental profit of a 1\% increase depends on an untestable choice of term.
+Third, we examine both results with a Bayesian MMM of the kind used in practice.
+In a preregistered simulation at 129 weeks (Section~\ref{sec:03_simulation}), the bias of the contemporaneous term rose with $\rho$ over the values examined, but the predicted over-correction below $\phi$ and consistency at $\phi$ were not supported, whereas the three predictions for the innovation term were; we also report the range of marginal returns for 112 brand--channel pairs of public data (Section~\ref{sec:04_empirical}).
+We do not propose a new estimator.
+
+The mechanism is the omitted-variable bias of a regression that controls for part of the conditional mean of the confounder, amplified because the correction term absorbs variation in spend \citep{pearl2011invited}; we add its expression in the parameters of an MMM, in which the zero is set by the carryover weights and the two persistences alone, not by the distribution of spend.
+\citet{zhang2026reexamining} show, in static settings, that the two-step copula control function is inconsistent for regressors with a mass at zero; our regressor is continuous, and the inconsistency arises from time structure.
+\citet[Sections~3.6.3 and~4.3]{yang2024handling} handle AR(1) errors in dynamic panels by adding the lags implied by quasi-differencing alongside a contemporaneous copula term, with no carryover and serially uncorrelated covariate shocks; their static setting with AR(1) errors \citep[Section~4.1.4, Case~1.5]{yang2024handling} corresponds to the case $\alpha = \phi = 0$ of our covariance structure, in which our two terms coincide and are consistent.

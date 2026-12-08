@@ -1,0 +1,13 @@
+# Python 3.14.6. Light environment: data build (src/book_mmm_export.py, imports numpyro/jax at module level but runs no MCMC),
+# numbers.tex and Figure 2 (src/make_numbers_tex.py), Figure 1 (src/fig1_bias_curve.py), src/check_St_example.py,
+# src/check_appendix_algebra.py, src/count_words.py.
+# Full list of the original environment: environment/freeze-light.txt
+numpy==2.5.2
+scipy==1.18.1
+pandas==3.0.5
+PyYAML==6.0.4
+matplotlib==3.11.1
+sympy==1.14.0
+jax==0.12.0.1
+jaxlib==0.12.0.1
+numpyro==0.22.0
